@@ -97,7 +97,11 @@ jobs:
             >> "$changelogPath" \
           ;
 
-          git log "v${previousVersion}..HEAD" --pretty="format:- %s ([%h](${{ github.server_url }}/${{ github.repository }}/commit/%H))" \
+          # Before the first release there's no previous tag (our copy's history
+          # starts fresh), so list every commit.
+          range="v${previousVersion}..HEAD"
+          git rev-parse -q --verify "refs/tags/v${previousVersion}" > /dev/null || range=HEAD
+          git log "$range" --pretty="format:- %s ([%h](${{ github.server_url }}/${{ github.repository }}/commit/%H))" \
             >> "$changelogPath" \
           ;
 
