@@ -36,8 +36,9 @@ using System.Text;
 using System.Threading;
 using log4net;
 using OpenMetaverse;
-using InWorldz.Phlox.Serialization;
+using Halcyon.Phlox.Serialization;
 using OpenSim.Region.Framework.Interfaces;
+using VM = Halcyon.Phlox.VM; // Phlox moved to Halcyon.Phlox.*
 
 namespace InWorldz.Phlox.Engine
 {

@@ -36,13 +36,17 @@ using OpenSim.Framework;
 using System.IO;
 
 using OpenMetaverse;
-using InWorldz.Phlox.VM;
+using Halcyon.Phlox.VM;
 using log4net;
 using System.Reflection;
 using System.Diagnostics;
 
-using InWorldz.Phlox.Serialization;
+using Halcyon.Phlox.Serialization;
 using OpenSim.Region.ScriptEngine.Shared.Api;
+using Glue = Halcyon.Phlox.Glue; // Phlox moved to Halcyon.Phlox.*
+using Serialization = Halcyon.Phlox.Serialization; // Phlox moved to Halcyon.Phlox.*
+using Types = Halcyon.Phlox.Types; // Phlox moved to Halcyon.Phlox.*
+using VM = Halcyon.Phlox.VM; // Phlox moved to Halcyon.Phlox.*
 
 namespace InWorldz.Phlox.Engine
 {

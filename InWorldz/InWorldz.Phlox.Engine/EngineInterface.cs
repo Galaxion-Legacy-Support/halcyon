@@ -39,14 +39,16 @@ using OpenSim.Region.Framework.Scenes;
 using log4net;
 using System.Reflection;
 
-using InWorldz.Phlox.Glue;
-using InWorldz.Phlox.Types;
+using Halcyon.Phlox.Glue;
+using Halcyon.Phlox.Types;
 using OpenSim.Framework;
 using OpenMetaverse;
 using Nini.Config;
 using System.Threading;
 using OpenSim.Region.Framework;
 using OpenSim.Region.CoreModules.Capabilities;
+using Serialization = Halcyon.Phlox.Serialization; // Phlox moved to Halcyon.Phlox.*
+using VM = Halcyon.Phlox.VM; // Phlox moved to Halcyon.Phlox.*
 
 namespace InWorldz.Phlox.Engine
 {
@@ -127,7 +129,7 @@ namespace InWorldz.Phlox.Engine
                 PreloadMethods(type);
             }
 
-            foreach (var type in Assembly.GetAssembly(typeof(InWorldz.Phlox.VM.Interpreter)).GetTypes())
+            foreach (var type in Assembly.GetAssembly(typeof(Halcyon.Phlox.VM.Interpreter)).GetTypes())
             {
                 PreloadMethods(type);
             }

@@ -39,6 +39,10 @@ using OpenMetaverse;
 using OpenSim.Region.Framework.Interfaces;
 using System.IO;
 using Amib.Threading;
+using Glue = Halcyon.Phlox.Glue; // Phlox moved to Halcyon.Phlox.*
+using Serialization = Halcyon.Phlox.Serialization; // Phlox moved to Halcyon.Phlox.*
+using Types = Halcyon.Phlox.Types; // Phlox moved to Halcyon.Phlox.*
+using VM = Halcyon.Phlox.VM; // Phlox moved to Halcyon.Phlox.*
 
 namespace InWorldz.Phlox.Engine
 {
@@ -341,7 +345,7 @@ namespace InWorldz.Phlox.Engine
             }
 
             VM.Interpreter interp = null;
-            InWorldz.Phlox.Glue.SyscallShim shim = new Glue.SyscallShim(this.PerformAsyncCall);
+            Halcyon.Phlox.Glue.SyscallShim shim = new Glue.SyscallShim(this.PerformAsyncCall);
             LSLSystemAPI sysApi = new LSLSystemAPI(_engine, loadRequest.Prim, loadRequest.Prim.LocalId, loadRequest.ItemId);
             shim.SystemAPI = sysApi;
 
