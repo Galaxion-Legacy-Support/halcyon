@@ -34,6 +34,7 @@ using System.Linq;
 using System.Text;
 
 using OpenMetaverse;
+using VM = Halcyon.Phlox.VM; // Phlox moved to Halcyon.Phlox.*
 
 namespace InWorldz.Phlox.Engine
 {

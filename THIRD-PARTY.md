@@ -62,7 +62,7 @@ These were bundled as ready-built files with **no licence file** in the tree, an
 | ZLIB.NET 1.0.3 | `lib/zlib.net.dll` | ComponentAce licence | componentace.com | **Yes: `zlib.net` 1.0.3 (fetched)** | |
 | NHibernate 2.0.1, NHibernate.Mapping.Attributes 1.2.1, Iesi.Collections 2.0.1 | `lib/NHibernate.dll`, `lib/NHibernate.Mapping.Attributes.dll`, `lib/Iesi.Collections.dll` | LGPL-2.1 (as the assemblies state) | nhibernate.info | Not this version (only 2.1.2) | Not used by the code |
 | Castle Core 1.0.3, DynamicProxy 1.1.5 and 2.0.3 | `lib/Castle.Core.dll`, `lib/Castle.DynamicProxy.dll`, `lib/Castle.DynamicProxy2.dll` | Apache-2.0 | castleproject.org | Not checked | Not used by the code |
-| ANTLR 3.3.1 runtime and StringTemplate | `lib/Antlr3.Runtime.dll`, `lib/Antlr3.Runtime.Debug.dll`, `lib/Antlr3.StringTemplate.dll` | BSD-3-Clause | antlr.org | Not this version (`Antlr3.Runtime` 3.5.1 only) | |
+| ANTLR 3.3.1 runtime and StringTemplate | `bin/Antlr3.Runtime.dll`, `bin/Antlr3.StringTemplate.dll` (were in `lib/`; `Antlr3.Runtime.Debug.dll` is no longer used) | BSD-3-Clause | antlr.org | **Yes: inside `Halcyon.Phlox` 1.1.1 (fetched)** | Phlox was built against 3.3.1, which nuget.org doesn't have, so the Phlox package carries it with its notice. |
 | AprSharp 1.0 | `lib/AprSharp.dll` | | SOFTEC sa | Not checked | Not used by the code |
 | BclExtras35 1.0 | `lib/BclExtras35.dll` | | | **No longer needed** | Halcyon used only `Singleton.GetInstance`, in `OpenSim/Framework/Util.cs`; replaced with a static field. |
 | CSJ2K 1.0.5030 | `lib/CSJ2K.dll` | | | Not this version (0.9.x, 2.x, 3.x) | |
@@ -74,7 +74,7 @@ These were bundled as ready-built files with **no licence file** in the tree, an
 | FlatHACD (HACD) | `lib/FlatHACD.dll` | HACD's source in `ThirdParty/HACD/` names no licence | Khaled Mamou's HACD | Not checked | |
 | BulletSim wrapper | `lib/libbulletnet.dll` | | | Not checked | Not used by the code |
 | MonoXnaCompactMaths, Mono.PEToolkit, NDesk.Options | `lib/MonoXnaCompactMaths.dll`, `lib/Mono.PEToolkit.dll`, `lib/NDesk.Options.dll` | | | Not checked | Not used by the code |
-| Phlox script engine | `lib/InWorldz.Phlox.dll` | Licence in its own repository, not in this tree | Companion repository `phlox` | No | Built from `phlox` |
+| Phlox script engine | `bin/Halcyon.Phlox.dll` (was `lib/InWorldz.Phlox.dll`) | Apache-2.0, in its own repository | Companion repository `halcyon-phlox` | **Yes: `Halcyon.Phlox` 1.1.1 (fetched, from our own feed)** | Our build of Phlox. Its namespaces are `Halcyon.Phlox.*`; Halcyon's engine module keeps `InWorldz.Phlox.Engine`, and `InWorldz.Phlox` stays the engine's name in configs. Saved script state is protobuf, which records no .NET type names, so the rename doesn't affect saved scripts, OARs or IARs. |
 | WHIP client | `bin/Halcyon.Whip.Client.dll` (was `lib/InWorldz.Whip.Client.dll`) | Apache-2.0, in its own repository | Companion repository `halcyon-whip-dotnet-client` | **Yes: `Halcyon.Whip.Client` 1.2.0 (fetched, from our own feed)** | Our build of the client, published by that repository's releases. Its namespace is `Halcyon.Whip.Client`; Halcyon's own `AssetClient` keeps `InWorldz.Whip.Client`, which configs name. |
 | Aperture | `bin/aperture.exe` | Licence in its own repository, not in this tree | Companion repository `aperture` | No | Built from `aperture` |
 | hc-database | `bin/hc-database.exe` (and `.exe.config`) | Source not in this tree | | No | |
@@ -83,7 +83,7 @@ These were bundled as ready-built files with **no licence file** in the tree, an
 
 ### Fetched from NuGet
 
-The build restores these through `.nuget/packages.config`, and `runprebuild` copies them into `bin/`, where the projects already look for them: `log4net` 2.0.17, `Mono.Addins` 1.0.0, `CompareNETObjects` 1.6.0, `zlib.net` 1.0.3, `openstack.net` 1.3.2, `SimpleRESTServices` 1.3.0.1, `Thrift` 0.6.0, `System.Collections.Immutable` 1.1.37 and `System.Data.SQLite.Core` 1.0.98 and `Google.FlatBuffers` 23.5.26, all from nuget.org; and `Halcyon.Whip.Client` 1.2.0 from our own feed. Only these exact versions are fetched; moving to newer versions belongs to ROADMAP step 2. The exception is log4net, moved to 2.0.17 because 2.0.8 was unlisted and has a critical security fix missing.
+The build restores these through `.nuget/packages.config`, and `runprebuild` copies them into `bin/`, where the projects already look for them: `log4net` 2.0.17, `Mono.Addins` 1.0.0, `CompareNETObjects` 1.6.0, `zlib.net` 1.0.3, `openstack.net` 1.3.2, `SimpleRESTServices` 1.3.0.1, `Thrift` 0.6.0, `System.Collections.Immutable` 1.1.37 and `System.Data.SQLite.Core` 1.0.98 and `Google.FlatBuffers` 23.5.26, all from nuget.org; and `Halcyon.Whip.Client` 1.2.0 and `Halcyon.Phlox` 1.1.1 from our own feed. Only these exact versions are fetched; moving to newer versions belongs to ROADMAP step 2. The exception is log4net, moved to 2.0.17 because 2.0.8 was unlisted and has a critical security fix missing.
 
 Our own feed is GitHub Packages (`https://nuget.pkg.github.com/Galaxion-Legacy-Support/index.json`, named in `nuget.config`). GitHub asks for a sign-in even to read it. CI signs in with its own token. To build on your own machine, add your credentials once, outside the repository:
 

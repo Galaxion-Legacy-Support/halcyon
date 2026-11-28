@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using Nini.Config;
 using InWorldz.Testing;
-using InWorldz.Phlox.Types;
+using Halcyon.Phlox.Types;
 using Nini.Ini;
 using OpenMetaverse;
 using System.Collections.Generic;

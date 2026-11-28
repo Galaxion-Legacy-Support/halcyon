@@ -41,19 +41,21 @@ using OpenSim.Region.ScriptEngine.Shared.Api.Plugins;
 using OpenSim.Region.ScriptEngine.Shared.ScriptBase;
 using OpenSim.Region.ScriptEngine.Interfaces;
 
-using LSL_List = InWorldz.Phlox.Types.LSLList;
+using LSL_List = Halcyon.Phlox.Types.LSLList;
 using LSL_Rotation = OpenMetaverse.Quaternion;
 using LSL_Vector = OpenMetaverse.Vector3;
 
 using System.Reflection;
 using OpenSim.Region.ScriptEngine.Shared.Api;
 using OpenSim.Region.Interfaces;
+using Types = Halcyon.Phlox.Types; // Phlox moved to Halcyon.Phlox.*
+using VM = Halcyon.Phlox.VM; // Phlox moved to Halcyon.Phlox.*
 
 namespace InWorldz.Phlox.Engine
 {
     using Util = OpenSim.Framework.Util;
 
-    public class LSLSystemAPI : InWorldz.Phlox.Glue.ISystemAPI
+    public class LSLSystemAPI : Halcyon.Phlox.Glue.ISystemAPI
     {
         private static readonly ILog m_log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 

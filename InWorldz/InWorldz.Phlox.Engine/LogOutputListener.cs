@@ -34,7 +34,7 @@ using System.Linq;
 using System.Text;
 
 using OpenMetaverse;
-using InWorldz.Phlox.Types;
+using Halcyon.Phlox.Types;
 using log4net;
 using System.Reflection;
 using OpenSim.Region.Framework.Scenes;
