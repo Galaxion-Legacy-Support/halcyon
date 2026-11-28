@@ -29,8 +29,8 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using DotNetOpenMail;
-using DotNetOpenMail.SmtpAuth;
+using System.Net;
+using System.Net.Mail;
 using log4net;
 using Nini.Config;
 using OpenMetaverse;
@@ -238,41 +238,37 @@ namespace OpenSim.Region.CoreModules.Scripting.EmailModules
 
             try
             {
-                //Creation EmailMessage
-                EmailMessage emailMessage = new EmailMessage();
-                //From
-                emailMessage.FromAddress = new EmailAddress(objectID.ToString() + "@" + m_HostName);
-                //To - Only One
-                emailMessage.AddToAddress(new EmailAddress(address));
-                //Subject
-                emailMessage.Subject = subject;
-                //TEXT Body
+                // Sent with .NET's own System.Net.Mail (DotNetOpenMail is no longer bundled).
                 if (!resolveNamePositionRegionName(objectID, out LastObjectName, out LastObjectPosition, out LastObjectRegionName))
                     m_log.WarnFormat("[EMAIL]: Could not find sending object {0} in region.", objectID);
-                emailMessage.BodyText = "Object-Name: " + LastObjectName +
+                string bodyText = "Object-Name: " + LastObjectName +
                             "\nRegion: " + LastObjectRegionName + "\nLocal-Position: " +
                             LastObjectPosition + "\n\n" + body;
 
-                int len = emailMessage.BodyText.Length;
+                int len = bodyText.Length;
                 if ((address.Length + subject.Length + len) > 4096)
                 {
                     len -= address.Length;
                     len -= subject.Length;
-                    emailMessage.BodyText = emailMessage.BodyText.Substring(0, len);
+                    bodyText = bodyText.Substring(0, len);
                 }
 
-                //Config SMTP Server
-                //Set SMTP SERVER config
-                SmtpServer smtpServer=new SmtpServer(SMTP_SERVER_HOSTNAME,SMTP_SERVER_PORT);
-                // Add authentication only when requested
-                //
-                if (!(String.IsNullOrEmpty(SMTP_SERVER_LOGIN) || String.IsNullOrEmpty(SMTP_SERVER_PASSWORD)))
+                using (MailMessage emailMessage = new MailMessage(
+                    new MailAddress(objectID.ToString() + "@" + m_HostName),
+                    new MailAddress(address)))
+                using (SmtpClient smtpServer = new SmtpClient(SMTP_SERVER_HOSTNAME, SMTP_SERVER_PORT))
                 {
-                    //Authentication
-                    smtpServer.SmtpAuthToken=new SmtpAuthToken(SMTP_SERVER_LOGIN, SMTP_SERVER_PASSWORD);
+                    emailMessage.Subject = subject;
+                    emailMessage.Body = bodyText;
+
+                    // Add authentication only when requested
+                    if (!(String.IsNullOrEmpty(SMTP_SERVER_LOGIN) || String.IsNullOrEmpty(SMTP_SERVER_PASSWORD)))
+                    {
+                        smtpServer.Credentials = new NetworkCredential(SMTP_SERVER_LOGIN, SMTP_SERVER_PASSWORD);
+                    }
+
+                    smtpServer.Send(emailMessage);
                 }
-                //Send Email Message
-                emailMessage.Send(smtpServer);
 
                 //Log
                 m_log.Info("[EMAIL]: EMail sent to: " + address + " from object: " + objectID.ToString() + "@" + m_HostName);

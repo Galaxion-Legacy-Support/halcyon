@@ -3,6 +3,10 @@ name: CI
 env:
   NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
 
+permissions:
+  contents: read
+  packages: read # Halcyon.Whip.Client from our own feed.
+
 on:
   pull_request:
 
@@ -47,8 +51,19 @@ jobs:
         os:
           - ubuntu-22.04
           - windows-2022
+          - macos-15
         
     steps:
+      - name: Install Mono (macOS)
+        # macOS runners have no Mono. The Mono MDK (MIT) includes MSBuild, so
+        # macOS builds the same way as Linux.
+        if: success() && runner.os == 'macOS'
+        run: |
+          curl -fsSL -o /tmp/mono.pkg https://download.mono-project.com/archive/6.12.0/macos-10-universal/MonoFramework-MDK-6.12.0.206.macos10.xamarin.universal.pkg
+          sudo installer -pkg /tmp/mono.pkg -target /
+          echo /Library/Frameworks/Mono.framework/Versions/Current/Commands >> "$GITHUB_PATH"
+        shell: bash
+
       - name: Setup NuGet.exe for use with actions
         uses: NuGet/setup-nuget@v2
 
@@ -69,7 +84,7 @@ jobs:
 
       - name: Prepare env vars
         run: |
-          if [ "$RUNNER_OS" == "Linux" ]; then
+          if [ "$RUNNER_OS" == "Linux" ] || [ "$RUNNER_OS" == "macOS" ]; then
             COMPILED_BY="Mono"
             EDITION="Mono"
           elif [[ "$RUNNER_OS" == "Windows" ]]; then
@@ -84,13 +99,24 @@ jobs:
           echo "EDITION=$EDITION"; echo "EDITION=$EDITION" >> $GITHUB_ENV
         shell: bash
 
+      - name: Sign in to our NuGet feed
+        # For Halcyon.Whip.Client. Written into the runner's copy of nuget.config only.
+        env:
+          TOKEN: ${{ github.token }}
+        run: >-
+          nuget sources update -Name galaxion-legacy-support
+          -Source https://nuget.pkg.github.com/Galaxion-Legacy-Support/index.json
+          -Username "$GITHUB_ACTOR" -Password "$TOKEN"
+          -StorePasswordInClearText -ConfigFile nuget.config
+        shell: bash
+
       - name: NuGet restore
         # Before prebuild: runprebuild copies some NuGet packages into bin/.
         # if: success() && steps.cache.outputs.cache-hit != 'true' # Enabling this causes the build to fail when the cache is filled.
         run: nuget restore Halcyon.sln
 
-      - name: Run prebuild (Linux)
-        if: success() && runner.os == 'Linux'
+      - name: Run prebuild (Linux and macOS)
+        if: success() && runner.os != 'Windows'
         run: |
           ./runprebuild.sh
         shell: bash
@@ -109,7 +135,7 @@ jobs:
         shell: pwsh
 
       - name: Build (Mono)
-        if: success() && runner.os == 'Linux'
+        if: success() && runner.os != 'Windows'
         run: msbuild /p:DefineConstants="_MONO_CLI_FLAG_" Halcyon.sln
 
       - name: Build (Visual Studio)

@@ -75,8 +75,9 @@
 		<HintPath>..\..\bin\C5.dll</HintPath>
 		<Private>False</Private>
 	  </Reference>
-	  <Reference Include="FlatBuffers" >
-		  <Name>FlatBuffers</Name>
+	  <Reference Include="Google.FlatBuffers" >
+		  <Name>Google.FlatBuffers</Name>
+		<HintPath>..\..\bin\Google.FlatBuffers.dll</HintPath>
 		<Private>False</Private>
 	  </Reference>
 	  <Reference Include="InWorldz.Phlox" >
