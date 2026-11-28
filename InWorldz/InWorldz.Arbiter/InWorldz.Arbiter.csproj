@@ -77,6 +77,7 @@
 	  </Reference>
 	  <Reference Include="FlatBuffers" >
 		  <Name>FlatBuffers</Name>
+		<HintPath>..\..\bin\FlatBuffers.dll</HintPath>
 		<Private>False</Private>
 	  </Reference>
 	  <Reference Include="InWorldz.Phlox" >
