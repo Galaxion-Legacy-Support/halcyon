@@ -75,11 +75,6 @@
 		<HintPath>..\..\..\bin\CSJ2K.dll</HintPath>
 		<Private>False</Private>
 	  </Reference>
-	  <Reference Include="DotNetOpenMail">
-		  <Name>DotNetOpenMail</Name>
-		<HintPath>..\..\..\bin\DotNetOpenMail.dll</HintPath>
-		<Private>False</Private>
-	  </Reference>
 	  <Reference Include="LibreMetaverse">
 		  <Name>LibreMetaverse</Name>
 		<HintPath>..\..\..\bin\LibreMetaverse.dll</HintPath>

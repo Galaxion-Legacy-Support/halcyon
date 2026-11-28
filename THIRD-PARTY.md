@@ -66,7 +66,7 @@ These were bundled as ready-built files with **no licence file** in the tree, an
 | AprSharp 1.0 | `lib/AprSharp.dll` | | SOFTEC sa | Not checked | Not used by the code |
 | BclExtras35 1.0 | `lib/BclExtras35.dll` | | | **No longer needed** | Halcyon used only `Singleton.GetInstance`, in `OpenSim/Framework/Util.cs`; replaced with a static field. |
 | CSJ2K 1.0.5030 | `lib/CSJ2K.dll` | | | Not this version (0.9.x, 2.x, 3.x) | |
-| DotNetOpenMail 1.0 | `lib/DotNetOpenMail.dll` | | | Not checked | |
+| DotNetOpenMail 1.0 | (was `lib/DotNetOpenMail.dll`) | | | Not needed | No longer used: `EmailModule` sends with .NET's own `System.Net.Mail`. |
 | DotSets 1.0 | `lib/DotSets.dll` | | | Not checked | Not used by the code |
 | Fadd 1.0 and Fadd.Globalization.Yaml (Gauffin Telecom) | `lib/Fadd.dll`, `lib/Fadd.Globalization.Yaml.dll`, `ThirdParty/HttpServer/dlls/Fadd.dll`, `ThirdParty/HttpServer/dlls/Fadd.Globalization.Yaml.dll` | | | Not checked | Used only by HttpServer's sample and test projects, which are not in `Halcyon.sln` |
 | xUnit.net 1.0.3 and 1.1.0 | `lib/xunit.dll`, `ThirdParty/HttpServer/dlls/xunit.dll` | | xunit.net | Not checked | As for Fadd |

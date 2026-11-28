@@ -63,10 +63,6 @@
     <NoWarn></NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DotNetOpenMail.dll" >
-        <Name>DotNetOpenMail.dll</Name>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="log4net.dll" >
         <Name>log4net.dll</Name>
       <Private>False</Private>
