@@ -12,7 +12,7 @@ public struct HalcyonPrimitiveBaseShape : IFlatbufferObject
   public ByteBuffer ByteBuffer { get { return __p.bb; } }
   public static HalcyonPrimitiveBaseShape GetRootAsHalcyonPrimitiveBaseShape(ByteBuffer _bb) { return GetRootAsHalcyonPrimitiveBaseShape(_bb, new HalcyonPrimitiveBaseShape()); }
   public static HalcyonPrimitiveBaseShape GetRootAsHalcyonPrimitiveBaseShape(ByteBuffer _bb, HalcyonPrimitiveBaseShape obj) { return (obj.__assign(_bb.GetInt(_bb.Position) + _bb.Position, _bb)); }
-  public void __init(int _i, ByteBuffer _bb) { __p.bb_pos = _i; __p.bb = _bb; }
+  public void __init(int _i, ByteBuffer _bb) { __p = new Table(_i, _bb); }
   public HalcyonPrimitiveBaseShape __assign(int _i, ByteBuffer _bb) { __init(_i, _bb); return this; }
 
   public byte ProfileCurve { get { int o = __p.__offset(4); return o != 0 ? __p.bb.Get(o + __p.bb_pos) : (byte)0; } }
@@ -78,7 +78,7 @@ public struct HalcyonPrimitiveBaseShape : IFlatbufferObject
   public int LowLodBytes { get { int o = __p.__offset(104); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int LowestLodBytes { get { int o = __p.__offset(106); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
 
-  public static void StartHalcyonPrimitiveBaseShape(FlatBufferBuilder builder) { builder.StartObject(52); }
+  public static void StartHalcyonPrimitiveBaseShape(FlatBufferBuilder builder) { builder.StartTable(52); }
   public static void AddProfileCurve(FlatBufferBuilder builder, byte profileCurve) { builder.AddByte(0, profileCurve, 0); }
   public static void AddTextureEntry(FlatBufferBuilder builder, VectorOffset textureEntryOffset) { builder.AddOffset(1, textureEntryOffset.Value, 0); }
   public static VectorOffset CreateTextureEntryVector(FlatBufferBuilder builder, byte[] data) { builder.StartVector(1, data.Length, 1); for (int i = data.Length - 1; i >= 0; i--) builder.AddByte(data[i]); return builder.EndVector(); }
@@ -142,7 +142,7 @@ public struct HalcyonPrimitiveBaseShape : IFlatbufferObject
   public static void AddLowLodBytes(FlatBufferBuilder builder, int lowLodBytes) { builder.AddInt(50, lowLodBytes, 0); }
   public static void AddLowestLodBytes(FlatBufferBuilder builder, int lowestLodBytes) { builder.AddInt(51, lowestLodBytes, 0); }
   public static Offset<HalcyonPrimitiveBaseShape> EndHalcyonPrimitiveBaseShape(FlatBufferBuilder builder) {
-    int o = builder.EndObject();
+    int o = builder.EndTable();
     return new Offset<HalcyonPrimitiveBaseShape>(o);
   }
 };

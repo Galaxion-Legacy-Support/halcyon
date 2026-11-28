@@ -12,7 +12,7 @@ public struct HalcyonPrimitive : IFlatbufferObject
   public ByteBuffer ByteBuffer { get { return __p.bb; } }
   public static HalcyonPrimitive GetRootAsHalcyonPrimitive(ByteBuffer _bb) { return GetRootAsHalcyonPrimitive(_bb, new HalcyonPrimitive()); }
   public static HalcyonPrimitive GetRootAsHalcyonPrimitive(ByteBuffer _bb, HalcyonPrimitive obj) { return (obj.__assign(_bb.GetInt(_bb.Position) + _bb.Position, _bb)); }
-  public void __init(int _i, ByteBuffer _bb) { __p.bb_pos = _i; __p.bb = _bb; }
+  public void __init(int _i, ByteBuffer _bb) { __p = new Table(_i, _bb); }
   public HalcyonPrimitive __assign(int _i, ByteBuffer _bb) { __init(_i, _bb); return this; }
 
   public byte Id(int j) { int o = __p.__offset(4); return o != 0 ? __p.bb.Get(__p.__vector(o) + j * 1) : (byte)0; }
@@ -47,7 +47,7 @@ public struct HalcyonPrimitive : IFlatbufferObject
   public InWorldz.Arbiter.Serialization.Vector3? Scale { get { int o = __p.__offset(42); return o != 0 ? (InWorldz.Arbiter.Serialization.Vector3?)(new InWorldz.Arbiter.Serialization.Vector3()).__assign(o + __p.bb_pos, __p.bb) : null; } }
   public InWorldz.Arbiter.Serialization.HalcyonPrimitiveBaseShape? Shape { get { int o = __p.__offset(44); return o != 0 ? (InWorldz.Arbiter.Serialization.HalcyonPrimitiveBaseShape?)(new InWorldz.Arbiter.Serialization.HalcyonPrimitiveBaseShape()).__assign(__p.__indirect(o + __p.bb_pos), __p.bb) : null; } }
 
-  public static void StartHalcyonPrimitive(FlatBufferBuilder builder) { builder.StartObject(21); }
+  public static void StartHalcyonPrimitive(FlatBufferBuilder builder) { builder.StartTable(21); }
   public static void AddId(FlatBufferBuilder builder, VectorOffset idOffset) { builder.AddOffset(0, idOffset.Value, 0); }
   public static VectorOffset CreateIdVector(FlatBufferBuilder builder, byte[] data) { builder.StartVector(1, data.Length, 1); for (int i = data.Length - 1; i >= 0; i--) builder.AddByte(data[i]); return builder.EndVector(); }
   public static void StartIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(1, numElems, 1); }
@@ -78,7 +78,7 @@ public struct HalcyonPrimitive : IFlatbufferObject
   public static void AddScale(FlatBufferBuilder builder, Offset<InWorldz.Arbiter.Serialization.Vector3> scaleOffset) { builder.AddStruct(19, scaleOffset.Value, 0); }
   public static void AddShape(FlatBufferBuilder builder, Offset<InWorldz.Arbiter.Serialization.HalcyonPrimitiveBaseShape> shapeOffset) { builder.AddOffset(20, shapeOffset.Value, 0); }
   public static Offset<HalcyonPrimitive> EndHalcyonPrimitive(FlatBufferBuilder builder) {
-    int o = builder.EndObject();
+    int o = builder.EndTable();
     return new Offset<HalcyonPrimitive>(o);
   }
   public static void FinishHalcyonPrimitiveBuffer(FlatBufferBuilder builder, Offset<HalcyonPrimitive> offset) { builder.Finish(offset.Value); }
