@@ -4,7 +4,7 @@ namespace InWorldz.Arbiter.Serialization
 {
 
 using System;
-using FlatBuffers;
+using Google.FlatBuffers; // Google.FlatBuffers 23.5.26 (namespace FlatBuffers before 2.0)
 
 public struct HalcyonPrimitive : IFlatbufferObject
 {
