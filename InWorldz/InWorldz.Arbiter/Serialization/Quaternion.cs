@@ -4,13 +4,13 @@ namespace InWorldz.Arbiter.Serialization
 {
 
 using System;
-using FlatBuffers;
+using Google.FlatBuffers; // Google.FlatBuffers 23.5.26 (namespace FlatBuffers before 2.0)
 
 public struct Quaternion : IFlatbufferObject
 {
   private Struct __p;
   public ByteBuffer ByteBuffer { get { return __p.bb; } }
-  public void __init(int _i, ByteBuffer _bb) { __p.bb_pos = _i; __p.bb = _bb; }
+  public void __init(int _i, ByteBuffer _bb) { __p = new Struct(_i, _bb); }
   public Quaternion __assign(int _i, ByteBuffer _bb) { __init(_i, _bb); return this; }
 
   public float X { get { return __p.bb.GetFloat(__p.bb_pos + 0); } }

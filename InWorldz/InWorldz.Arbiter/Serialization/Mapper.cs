@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
-using FlatBuffers;
+using Google.FlatBuffers; // Google.FlatBuffers 23.5.26 (namespace FlatBuffers before 2.0)
 using OpenMetaverse;
 using OpenSim.Framework;
 using OpenSim.Region.Framework.Scenes;
